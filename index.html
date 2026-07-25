@@ -109,6 +109,23 @@
     color: #fff;
     width: 100%;
   }
+  .hero-flex {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .profile-photo {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    border: 4px solid rgba(255,255,255,0.9);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+    background: #fff;
+  }
   .hero-content .eyebrow {
     text-transform: uppercase;
     letter-spacing: 3px;
@@ -328,6 +345,7 @@
     .wrap { padding: 24px 5% 72px; }
     .hero-content { padding: 28px 24px; }
     .hero-content h1 { font-size: 2rem; }
+    .profile-photo { width: 84px; height: 84px; }
     .card { padding: 24px; }
   }
 </style>
@@ -353,14 +371,19 @@
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <p class="eyebrow">Self Introduction</p>
-      <h1>박형서</h1>
-      <p class="role">콘텐츠 기획·제작 · 홍보·마케팅 · 조직 운영</p>
-      <div class="tags">
-        <span class="tag-a">콘텐츠 제작</span>
-        <span class="tag-b">홍보·마케팅</span>
-        <span class="tag-c">창업·운영</span>
-        <span class="tag-d">AI 생산성</span>
+      <div class="hero-flex">
+        <img class="profile-photo" src="images/00_profile.jpg" alt="박형서 프로필 사진">
+        <div>
+          <p class="eyebrow">Self Introduction</p>
+          <h1>박형서</h1>
+          <p class="role">콘텐츠 기획·제작 · 홍보·마케팅 · 조직 운영</p>
+          <div class="tags">
+            <span class="tag-a">콘텐츠 제작</span>
+            <span class="tag-b">홍보·마케팅</span>
+            <span class="tag-c">창업·운영</span>
+            <span class="tag-d">AI 생산성</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
