@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>박형서 | Resume</title>
+<style>
+  :root {
+    --ink: #1f2328;
+    --sub: #57606a;
+    --line: #e3e6ea;
+    --bg: #fbfaf8;
+    --card: #ffffff;
+    --accent: #2f6f5e;
+    --accent-soft: #e8f2ef;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Pretendard", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.75;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 72px 6% 100px;
+  }
+
+  header.hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 36px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 48px;
+  }
+  header.hero h1 {
+    font-size: 2.4rem;
+    letter-spacing: -0.5px;
+  }
+  header.hero .role {
+    color: var(--sub);
+    font-size: 1.05rem;
+    margin-top: 6px;
+  }
+  header.hero .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  header.hero .tags span {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-bottom: 56px;
+    font-size: 0.9rem;
+  }
+  nav.toc a {
+    color: var(--sub);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  nav.toc a:hover { color: var(--accent); border-color: var(--accent); }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .gallery figure {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+  .gallery img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .gallery figcaption {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    color: var(--sub);
+  }
+
+  section { margin-bottom: 56px; }
+  section h2 {
+    font-size: 1.3rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section h2::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  section p { color: var(--ink); margin-bottom: 16px; }
+  section p:last-child { margin-bottom: 0; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px;
+  }
+
+  .skills-grid {
+    display: grid;
+    gap: 18px;
+  }
+  .skill-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .skill-item h3 {
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .skill-item p {
+    color: var(--sub);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .traits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .traits .card h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--accent);
+  }
+  .traits .card p { color: var(--sub); font-size: 0.95rem; }
+
+  footer {
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    color: var(--sub);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 48px 6% 72px; }
+    header.hero h1 { font-size: 1.9rem; }
+    .card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero" id="top">
+    <div>
+      <h1>박형서</h1>
+      <div class="role">콘텐츠 기획·제작 · 홍보·마케팅 · 조직 운영</div>
+    </div>
+    <div class="tags">
+      <span>콘텐츠 제작</span>
+      <span>홍보·마케팅</span>
+      <span>창업·운영</span>
+      <span>AI 생산성</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#growth">성장 과정 및 인상 깊었던 경험</a>
+    <a href="#traits">성격의 장단점</a>
+    <a href="#skills">직무 관련 역량</a>
+    <a href="#gallery">갤러리</a>
+    <a href="#goals">앞으로의 목표와 포부</a>
+  </nav>
+
+  <section id="growth">
+    <h2>성장 과정 및 인상 깊었던 경험</h2>
+    <div class="card">
+      <p>학창 시절 저는 왕따와 학교폭력을 겪으며 위축된 시기를 보냈습니다. 이 경험은 오히려 새로운 환경에서 나를 다시 증명하고 싶다는 강한 동기가 되었고, 대학을 미국에서 시작하며 완전히 다른 사람으로 성장하는 계기가 되었습니다. 미시간 주립대 랭귀지 스쿨 시절 한인 학생회(KSA)에 들어가 한국어 수업과 6·25 참전 용사 봉사활동을 기획하며 사람들과 부딪히는 법을 배웠고, 교수님 자택에 초대받아 편하게 어울릴 정도로 활발하고 사교적인 사람으로 바뀌었습니다. 이 시기 영어 실력이 가장 크게 늘었고, 발표와 자유로운 의사표현에도 자신감이 붙었습니다.</p>
+      <p>이후 Diablo Valley College를 거쳐 뉴욕 주립대(SUNY)에 편입해 Technology System Management를 전공하며 코딩, 엔지니어링, 비즈니스, 경제를 아우르는 커리큘럼을 소화했습니다. 졸업을 1년 앞두고 한국 공군에 입대해 무선통신병으로 복무하며 단체 안에서 맡은 역할을 완수하는 책임감과 후임을 가르치는 리더십을 익혔습니다. 전역 후 코로나로 유럽 여행과 복학 계획이 무산되자, 새벽 온라인 수업과 낮 시간 영상 공부를 병행하며 진로를 재설계했습니다. 독립영화 촬영장에서 스태프로 일하며 영상 제작에 흥미를 느낀 뒤에는 친구와 함께 독립영화 제작과 베리어프리 영상 도입을 접목한 사업을 직접 창업해보기도 했습니다. 이 경험을 발판 삼아 영상 제작사 스튜디오 레드우드에 입사했습니다.</p>
+      <p>스튜디오 레드우드에서 1년간 영상PD로 근무하며 소방청 홍보 영상과 효성그룹 유튜브 채널 전체를 담당해 콘텐츠 기획부터 촬영, 편집까지 총괄했고, 효성그룹 영상은 편당 조회수를 10~20% 끌어올렸으며 그중 한 편은 최대 20만 회 조회수를 기록했습니다. 이후 위암 치료 키트를 만드는 노보믹스 홍보팀으로 이직해 짧은 재직 기간에도 SNS 채널을 5% 성장시키고 국내 최대 규모 의학 전시회의 기획과 홍보를 직접 담당했습니다. 회사의 투자 유치 실패로 권고사직을 겪은 뒤에는 오래전부터 품어온 꿈이었던 요식업에 도전해 2년간 매장을 직접 운영했습니다. 테이블 구성과 인테리어, 메뉴 개발, 메뉴 사진 촬영, 홍보, 식자재 소싱까지 전 과정을 스스로 발로 뛰며 챙겼고, 120인치 대형 스크린을 설치해 야구 시즌과 롤드컵 같은 학생들이 좋아하는 콘텐츠를 상영·홍보하며 해당 시즌 매출을 크게 끌어올렸습니다. 방학 등 비수기에는 배달 서비스를 새로 운영해 매출 하락을 방어했습니다. 재계약이 불발되어 가게는 정리했지만, 대표로서 가져야 할 사명감과 성실함, 인적 관리 노하우를 몸으로 배운 값진 시간이었습니다.</p>
+    </div>
+  </section>
+
+  <section id="traits">
+    <h2>성격의 장단점</h2>
+    <div class="traits">
+      <div class="card">
+        <h3>장점</h3>
+        <p>호기심이 많고 추진력이 강해 낯선 사람과도 빠르게 관계를 쌓습니다. 모르는 분야는 반드시 찾아보고 확인해야 직성이 풀리는 성향 덕분에 일을 시작하기 전 사실관계를 꼼꼼히 점검합니다. 유학, 창업, 이직처럼 남들이 주저하는 선택 앞에서도 먼저 뛰어드는 도전정신을 갖고 있습니다.</p>
+      </div>
+      <div class="card">
+        <h3>보완점</h3>
+        <p>초반 추진력에 비해 뒷심이 약하다는 단점이 있었으나, 공군 복무와 여러 차례의 창업·이직 경험을 거치며 목표를 끝까지 완수하는 지구력을 의식적으로 훈련해왔고, 지금도 계속 보완해 나가고 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>직무 관련 역량</h2>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <h3>콘텐츠 기획·제작</h3>
+        <p>스튜디오 레드우드에서 1년간 소방청·효성그룹 등 대외 콘텐츠를 담당하며 기획-촬영-편집 전 과정을 총괄. 효성그룹 채널에서는 영상별 조회수를 10~20%, 최대 20만 회까지 끌어올림.</p>
+      </div>
+      <div class="skill-item">
+        <h3>대외 홍보·마케팅</h3>
+        <p>노보믹스에서 SNS 채널을 5% 성장시키고, 국내 최대 규모 의학 전시회의 기획과 홍보를 담당.</p>
+      </div>
+      <div class="skill-item">
+        <h3>조직 운영·경영</h3>
+        <p>베리어프리 영상 스타트업과 요식업 매장(2년 운영)까지 두 차례 직접 창업하며 인테리어, 메뉴 개발, 홍보, 식자재 소싱, 콘텐츠 상영 마케팅, 배달 서비스 도입 등 매출을 만드는 전 과정을 스스로 설계·실행.</p>
+      </div>
+      <div class="skill-item">
+        <h3>글로벌 커뮤니케이션</h3>
+        <p>미국에서의 학업과 대외활동으로 다진 영어 실력과 다양한 배경의 사람들과 협업한 경험.</p>
+      </div>
+      <div class="skill-item">
+        <h3>AI 활용 생산성</h3>
+        <p>Visual Studio Code 기반 AI 툴 사용법을 독학하며 업무 생산성을 극대화하는 방법을 익히는 중. 배울수록 실력이 기하급수적으로 느는 것을 체감하며 꾸준히 학습을 확장.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>갤러리</h2>
+    <div class="gallery">
+      <figure>
+        <img src="images/01_graduation.jpg" alt="뉴욕 주립대 졸업">
+        <figcaption>뉴욕 주립대(SUNY) 졸업</figcaption>
+      </figure>
+      <figure>
+        <img src="images/02_military.jpg" alt="공군 복무 중 총검 수여식">
+        <figcaption>공군 무선통신병 복무</figcaption>
+      </figure>
+      <figure>
+        <img src="images/03_film_set.jpg" alt="독립영화 촬영 현장">
+        <figcaption>독립영화 촬영 현장 스태프</figcaption>
+      </figure>
+      <figure>
+        <img src="images/04_restaurant_interior.jpg" alt="직접 운영한 매장 내부">
+        <figcaption>직접 기획·운영한 매장 인테리어</figcaption>
+      </figure>
+      <figure>
+        <img src="images/05_restaurant_facade.jpg" alt="매장 외관 간판">
+        <figcaption>매장 외관</figcaption>
+      </figure>
+      <figure>
+        <img src="images/06_lol_event.jpg" alt="롤드컵 상영 이벤트 현장">
+        <figcaption>120인치 스크린 스포츠 콘텐츠 상영 이벤트</figcaption>
+      </figure>
+      <figure>
+        <img src="images/07_ksa_library.jpg" alt="한인 학생회 봉사활동">
+        <figcaption>한인 학생회(KSA) 한국 문화 홍보 봉사활동</figcaption>
+      </figure>
+      <figure>
+        <img src="images/08_ksa_kids.jpg" alt="현지 학생들에게 한국 문화 소개">
+        <figcaption>현지 학생들에게 한국 문화 소개</figcaption>
+      </figure>
+      <figure>
+        <img src="images/09_uyuni.jpg" alt="볼리비아 우유니 소금사막">
+        <figcaption>볼리비아 우유니 소금사막</figcaption>
+      </figure>
+      <figure>
+        <img src="images/10_fansipan.jpg" alt="베트남 판시판 정상">
+        <figcaption>베트남 판시판(Fansipan) 정상</figcaption>
+      </figure>
+      <figure>
+        <img src="images/11_watarun.jpg" alt="태국 왓아룬 사원">
+        <figcaption>태국 방콕 왓아룬</figcaption>
+      </figure>
+      <figure>
+        <img src="images/12_laos.jpg" alt="라오스 블루라군">
+        <figcaption>라오스 블루라군</figcaption>
+      </figure>
+      <figure>
+        <img src="images/13_niagara.jpg" alt="나이아가라 폭포">
+        <figcaption>나이아가라 폭포</figcaption>
+      </figure>
+      <figure>
+        <img src="images/14_shibuya.jpg" alt="도쿄 시부야 스카이">
+        <figcaption>도쿄 시부야 스카이</figcaption>
+      </figure>
+      <figure>
+        <img src="images/15_hongkong.jpg" alt="홍콩 빅토리아 피크">
+        <figcaption>홍콩 빅토리아 피크</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="goals">
+    <h2>앞으로의 목표와 포부</h2>
+    <div class="card">
+      <p>학창 시절의 위축된 저를 스스로 바꿔낸 경험, 그리고 두 차례의 창업과 영상·홍보 업무를 오가며 쌓은 실행력과 도전정신을 바탕으로 이제는 한 조직에서 꾸준히 역량을 쌓아 성과로 증명하는 단계로 나아가고자 합니다. 특히 AI 도구를 업무에 접목해 생산성을 높이는 역량을 계속 발전시켜, 빠르게 변화하는 환경에서도 배우고 적응하는 인재로 성장하겠습니다. 도전을 두려워하지 않는 태도와 다양한 경험에서 얻은 유연함으로, 맡은 자리에서 성실하게 결과를 만들어내겠습니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Hyungseo Park. Self-Introduction Resume.
+  </footer>
+
+</div>
+</body>
+</html>
