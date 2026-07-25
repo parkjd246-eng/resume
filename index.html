@@ -6,146 +6,185 @@
 <title>박형서 | Resume</title>
 <style>
   :root {
-    --ink: #1f2328;
-    --sub: #57606a;
-    --line: #e3e6ea;
-    --bg: #fbfaf8;
+    --ink: #14161a;
+    --sub: #5b6169;
+    --line: #e7e7ea;
+    --bg: #f7f7f5;
     --card: #ffffff;
     --accent: #2f6f5e;
     --accent-soft: #e8f2ef;
+    --tag-a: #ffd166;
+    --tag-b: #8ee6c6;
+    --tag-c: #ffb4a8;
+    --tag-d: #9fd3ff;
+    --tag-e: #d9c9f2;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: "Apple SD Gothic Neo", "Pretendard", "Helvetica Neue", Arial, sans-serif;
     color: var(--ink);
-    background:
-      radial-gradient(1100px 500px at 15% -10%, #e8f2ef 0%, transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, #f3efe6 0%, transparent 55%),
-      var(--bg);
+    background: var(--bg);
     line-height: 1.75;
   }
+  section { scroll-margin-top: 84px; }
+
+  /* ---- sticky black top bar (Musinsa-style) ---- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--ink);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.3px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tabs {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a {
+    color: rgba(255,255,255,0.62);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .tabs a:hover { color: #fff; background: rgba(255,255,255,0.12); }
+
   .wrap {
     max-width: 960px;
     margin: 0 auto;
-    padding: 56px 6% 100px;
+    padding: 32px 6% 100px;
   }
 
-  header.hero {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 24px;
-    padding: 40px 44px;
-    margin-bottom: 32px;
-    background: linear-gradient(155deg, #ffffff 0%, var(--accent-soft) 130%);
+  /* ---- hero banner ---- */
+  .hero-banner {
+    position: relative;
     border-radius: 20px;
-    box-shadow: 0 1px 2px rgba(31,35,40,0.04), 0 20px 40px -20px rgba(31,35,40,0.22);
+    overflow: hidden;
+    min-height: 320px;
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 44px -20px rgba(20,22,26,0.4);
   }
-  header.hero h1 {
-    font-size: 2.4rem;
-    letter-spacing: -0.5px;
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('images/09_uyuni.jpg');
+    background-size: cover;
+    background-position: center 65%;
   }
-  header.hero .role {
-    color: var(--sub);
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(190deg, rgba(20,22,26,0.15) 0%, rgba(20,22,26,0.92) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 44px;
+    color: #fff;
+    width: 100%;
+  }
+  .hero-content .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--tag-a);
+    margin-bottom: 12px;
+  }
+  .hero-content h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .hero-content .role {
+    color: rgba(255,255,255,0.85);
     font-size: 1.05rem;
-    margin-top: 6px;
+    margin-top: 8px;
   }
-  header.hero .tags {
+  .hero-content .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: 22px;
   }
-  header.hero .tags span {
-    background: var(--accent-soft);
-    color: var(--accent);
+  .hero-content .tags span {
     padding: 6px 14px;
     border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-
-  nav.toc {
-    position: sticky;
-    top: 16px;
-    z-index: 10;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 48px;
-    padding: 10px;
-    font-size: 0.86rem;
-    background: rgba(255,255,255,0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: 0 1px 2px rgba(31,35,40,0.04), 0 12px 28px -18px rgba(31,35,40,0.28);
-  }
-  nav.toc a {
-    color: var(--sub);
-    text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 8px;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  nav.toc a:hover { color: var(--accent); background: var(--accent-soft); }
-
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 18px;
-  }
-  .gallery figure {
-    margin: 0;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--card);
-    box-shadow: 0 1px 2px rgba(31,35,40,0.04), 0 14px 28px -18px rgba(31,35,40,0.22);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .gallery figure:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 4px 8px rgba(31,35,40,0.06), 0 22px 36px -18px rgba(31,35,40,0.3);
-  }
-  .gallery img {
-    display: block;
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-  }
-  .gallery figcaption {
-    padding: 10px 12px;
     font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tag-a { background: var(--tag-a); }
+  .tag-b { background: var(--tag-b); }
+  .tag-c { background: var(--tag-c); }
+  .tag-d { background: var(--tag-d); }
+
+  /* ---- section headers ---- */
+  .sec-head { margin-bottom: 22px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.72rem;
+    font-weight: 800;
     color: var(--sub);
+    margin-bottom: 8px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dot, var(--accent));
+    display: inline-block;
+  }
+  .sec-head h2 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.3px;
   }
 
   section { margin-bottom: 56px; }
-  section h2 {
-    font-size: 1.3rem;
-    color: var(--accent);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  section h2::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    display: inline-block;
-  }
   section p { color: var(--ink); margin-bottom: 16px; }
   section p:last-child { margin-bottom: 0; }
 
   .card {
+    position: relative;
+    overflow: hidden;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 16px;
     padding: 32px;
-    box-shadow: 0 1px 2px rgba(31,35,40,0.04), 0 16px 32px -20px rgba(31,35,40,0.22);
+    box-shadow: 0 1px 2px rgba(20,22,26,0.04), 0 16px 32px -20px rgba(20,22,26,0.22);
   }
 
   .skills-grid {
@@ -154,21 +193,41 @@
     gap: 18px;
   }
   .skill-item {
+    position: relative;
+    overflow: hidden;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 22px 24px;
-    box-shadow: 0 1px 2px rgba(31,35,40,0.04), 0 14px 26px -18px rgba(31,35,40,0.2);
+    padding: 26px 24px 22px;
+    box-shadow: 0 1px 2px rgba(20,22,26,0.04), 0 14px 26px -18px rgba(20,22,26,0.2);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .skill-item::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--bar, var(--accent));
   }
   .skill-item:hover {
     transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(31,35,40,0.05), 0 20px 32px -16px rgba(31,35,40,0.28);
+    box-shadow: 0 4px 8px rgba(20,22,26,0.05), 0 20px 32px -16px rgba(20,22,26,0.28);
+  }
+  .skill-no {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--ink);
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 12px;
   }
   .skill-item h3 {
     font-size: 1rem;
     color: var(--ink);
     margin-bottom: 6px;
+    font-weight: 700;
   }
   .skill-item p {
     color: var(--sub);
@@ -184,60 +243,133 @@
   .traits .card {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
+  .traits .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--bar, var(--accent));
+  }
+  .traits .card:nth-child(1) { --bar: var(--tag-b); }
+  .traits .card:nth-child(2) { --bar: var(--tag-c); }
   .traits .card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(31,35,40,0.05), 0 20px 32px -16px rgba(31,35,40,0.28);
+    box-shadow: 0 4px 8px rgba(20,22,26,0.05), 0 20px 32px -16px rgba(20,22,26,0.28);
   }
   .traits .card h3 {
     font-size: 1rem;
     margin-bottom: 10px;
-    color: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
   }
   .traits .card p { color: var(--sub); font-size: 0.95rem; }
 
+  /* ---- gallery ---- */
+  .cat-tag {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .cat-a { background: var(--tag-a); }
+  .cat-b { background: var(--tag-b); }
+  .cat-c { background: var(--tag-c); }
+  .cat-d { background: var(--tag-d); }
+  .cat-e { background: var(--tag-e); }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+  .gallery:last-child { margin-bottom: 0; }
+  .gallery figure {
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--card);
+    box-shadow: 0 1px 2px rgba(20,22,26,0.04), 0 14px 28px -18px rgba(20,22,26,0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .gallery figure:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 8px rgba(20,22,26,0.06), 0 22px 36px -18px rgba(20,22,26,0.3);
+  }
+  .gallery img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .gallery figure:hover img { transform: scale(1.08); }
+  .gallery figcaption {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    color: var(--sub);
+    font-weight: 600;
+  }
+
   footer {
     text-align: center;
-    padding-top: 40px;
-    border-top: 1px solid var(--line);
-    color: var(--sub);
+    padding: 28px 6%;
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
     font-size: 0.85rem;
+    border-radius: 16px;
   }
 
   @media (max-width: 600px) {
-    .wrap { padding: 40px 5% 72px; }
-    header.hero { padding: 28px 24px; border-radius: 16px; }
-    header.hero h1 { font-size: 1.9rem; }
+    .wrap { padding: 24px 5% 72px; }
+    .hero-content { padding: 28px 24px; }
+    .hero-content h1 { font-size: 2rem; }
     .card { padding: 24px; }
-    nav.toc { position: static; }
   }
 </style>
 </head>
 <body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">박형서</a>
+    <nav class="tabs">
+      <a href="#growth">성장과정</a>
+      <a href="#traits">성격</a>
+      <a href="#skills">역량</a>
+      <a href="#gallery">갤러리</a>
+      <a href="#goals">포부</a>
+    </nav>
+  </div>
+</header>
+
 <div class="wrap">
 
-  <header class="hero" id="top">
-    <div>
+  <section class="hero-banner" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Self Introduction</p>
       <h1>박형서</h1>
-      <div class="role">콘텐츠 기획·제작 · 홍보·마케팅 · 조직 운영</div>
+      <p class="role">콘텐츠 기획·제작 · 홍보·마케팅 · 조직 운영</p>
+      <div class="tags">
+        <span class="tag-a">콘텐츠 제작</span>
+        <span class="tag-b">홍보·마케팅</span>
+        <span class="tag-c">창업·운영</span>
+        <span class="tag-d">AI 생산성</span>
+      </div>
     </div>
-    <div class="tags">
-      <span>콘텐츠 제작</span>
-      <span>홍보·마케팅</span>
-      <span>창업·운영</span>
-      <span>AI 생산성</span>
-    </div>
-  </header>
-
-  <nav class="toc">
-    <a href="#growth">성장 과정 및 인상 깊었던 경험</a>
-    <a href="#traits">성격의 장단점</a>
-    <a href="#skills">직무 관련 역량</a>
-    <a href="#gallery">갤러리</a>
-    <a href="#goals">앞으로의 목표와 포부</a>
-  </nav>
+  </section>
 
   <section id="growth">
-    <h2>성장 과정 및 인상 깊었던 경험</h2>
+    <div class="sec-head">
+      <p class="eyebrow" style="--dot:var(--tag-a)">Chapter 01</p>
+      <h2>성장 과정 및 인상 깊었던 경험</h2>
+    </div>
     <div class="card">
       <p>학창 시절 저는 왕따와 학교폭력을 겪으며 위축된 시기를 보냈습니다. 이 경험은 오히려 새로운 환경에서 나를 다시 증명하고 싶다는 강한 동기가 되었고, 대학을 미국에서 시작하며 완전히 다른 사람으로 성장하는 계기가 되었습니다. 미시간 주립대 랭귀지 스쿨 시절 한인 학생회(KSA)에 들어가 한국어 수업과 6·25 참전 용사 봉사활동을 기획하며 사람들과 부딪히는 법을 배웠고, 교수님 자택에 초대받아 편하게 어울릴 정도로 활발하고 사교적인 사람으로 바뀌었습니다. 이 시기 영어 실력이 가장 크게 늘었고, 발표와 자유로운 의사표현에도 자신감이 붙었습니다.</p>
       <p>이후 Diablo Valley College를 거쳐 뉴욕 주립대(SUNY)에 편입해 Technology System Management를 전공하며 코딩, 엔지니어링, 비즈니스, 경제를 아우르는 커리큘럼을 소화했습니다. 졸업을 1년 앞두고 한국 공군에 입대해 무선통신병으로 복무하며 단체 안에서 맡은 역할을 완수하는 책임감과 후임을 가르치는 리더십을 익혔습니다. 전역 후 코로나로 유럽 여행과 복학 계획이 무산되자, 새벽 온라인 수업과 낮 시간 영상 공부를 병행하며 진로를 재설계했습니다. 독립영화 촬영장에서 스태프로 일하며 영상 제작에 흥미를 느낀 뒤에는 친구와 함께 독립영화 제작과 베리어프리 영상 도입을 접목한 사업을 직접 창업해보기도 했습니다. 이 경험을 발판 삼아 영상 제작사 스튜디오 레드우드에 입사했습니다.</p>
@@ -246,7 +378,10 @@
   </section>
 
   <section id="traits">
-    <h2>성격의 장단점</h2>
+    <div class="sec-head">
+      <p class="eyebrow" style="--dot:var(--tag-b)">Chapter 02</p>
+      <h2>성격의 장단점</h2>
+    </div>
     <div class="traits">
       <div class="card">
         <h3>장점</h3>
@@ -260,25 +395,33 @@
   </section>
 
   <section id="skills">
-    <h2>직무 관련 역량</h2>
+    <div class="sec-head">
+      <p class="eyebrow" style="--dot:var(--tag-c)">Chapter 03</p>
+      <h2>직무 관련 역량</h2>
+    </div>
     <div class="skills-grid">
-      <div class="skill-item">
+      <div class="skill-item" style="--bar:var(--tag-a)">
+        <span class="skill-no">01</span>
         <h3>콘텐츠 기획·제작</h3>
         <p>스튜디오 레드우드에서 1년간 소방청·효성그룹 등 대외 콘텐츠를 담당하며 기획-촬영-편집 전 과정을 총괄. 효성그룹 채널에서는 영상별 조회수를 10~20%, 최대 20만 회까지 끌어올림.</p>
       </div>
-      <div class="skill-item">
+      <div class="skill-item" style="--bar:var(--tag-b)">
+        <span class="skill-no">02</span>
         <h3>대외 홍보·마케팅</h3>
         <p>노보믹스에서 SNS 채널을 5% 성장시키고, 국내 최대 규모 의학 전시회의 기획과 홍보를 담당.</p>
       </div>
-      <div class="skill-item">
+      <div class="skill-item" style="--bar:var(--tag-c)">
+        <span class="skill-no">03</span>
         <h3>조직 운영·경영</h3>
         <p>베리어프리 영상 스타트업과 요식업 매장(2년 운영)까지 두 차례 직접 창업하며 인테리어, 메뉴 개발, 홍보, 식자재 소싱, 콘텐츠 상영 마케팅, 배달 서비스 도입 등 매출을 만드는 전 과정을 스스로 설계·실행.</p>
       </div>
-      <div class="skill-item">
+      <div class="skill-item" style="--bar:var(--tag-d)">
+        <span class="skill-no">04</span>
         <h3>글로벌 커뮤니케이션</h3>
         <p>미국에서의 학업과 대외활동으로 다진 영어 실력과 다양한 배경의 사람들과 협업한 경험.</p>
       </div>
-      <div class="skill-item">
+      <div class="skill-item" style="--bar:var(--tag-e)">
+        <span class="skill-no">05</span>
         <h3>AI 활용 생산성</h3>
         <p>Visual Studio Code 기반 AI 툴 사용법을 독학하며 업무 생산성을 극대화하는 방법을 익히는 중. 배울수록 실력이 기하급수적으로 느는 것을 체감하며 꾸준히 학습을 확장.</p>
       </div>
@@ -286,10 +429,13 @@
   </section>
 
   <section id="gallery">
-    <h2>갤러리</h2>
+    <div class="sec-head">
+      <p class="eyebrow" style="--dot:var(--tag-d)">Chapter 04</p>
+      <h2>갤러리</h2>
+    </div>
 
-    <h3 style="font-size:1rem; color:var(--sub); margin-bottom:14px;">학업·군 복무</h3>
-    <div class="gallery" style="margin-bottom:36px;">
+    <span class="cat-tag cat-a">학업·군 복무</span>
+    <div class="gallery">
       <figure>
         <img src="images/01_graduation.jpg" alt="뉴욕 주립대 졸업">
         <figcaption>뉴욕 주립대(SUNY) 졸업</figcaption>
@@ -304,16 +450,16 @@
       </figure>
     </div>
 
-    <h3 style="font-size:1rem; color:var(--sub); margin-bottom:14px;">영상 제작</h3>
-    <div class="gallery" style="margin-bottom:36px;">
+    <span class="cat-tag cat-b">영상 제작</span>
+    <div class="gallery">
       <figure>
         <img src="images/03_film_set.jpg" alt="독립영화 촬영 현장">
         <figcaption>독립영화 촬영 현장 스태프</figcaption>
       </figure>
     </div>
 
-    <h3 style="font-size:1rem; color:var(--sub); margin-bottom:14px;">요식업 창업 과정</h3>
-    <div class="gallery" style="margin-bottom:36px;">
+    <span class="cat-tag cat-c">요식업 창업 과정</span>
+    <div class="gallery">
       <figure>
         <img src="images/16_restaurant_before.jpg" alt="매장 철거 직후">
         <figcaption>매장 철거 직후</figcaption>
@@ -348,8 +494,8 @@
       </figure>
     </div>
 
-    <h3 style="font-size:1rem; color:var(--sub); margin-bottom:14px;">봉사활동</h3>
-    <div class="gallery" style="margin-bottom:36px;">
+    <span class="cat-tag cat-d">봉사활동</span>
+    <div class="gallery">
       <figure>
         <img src="images/07_ksa_library.jpg" alt="한인 학생회 봉사활동">
         <figcaption>한인 학생회(KSA) 활동</figcaption>
@@ -360,7 +506,7 @@
       </figure>
     </div>
 
-    <h3 style="font-size:1rem; color:var(--sub); margin-bottom:14px;">해외여행</h3>
+    <span class="cat-tag cat-e">해외여행</span>
     <div class="gallery">
       <figure>
         <img src="images/09_uyuni.jpg" alt="볼리비아 우유니 소금사막">
@@ -430,7 +576,10 @@
   </section>
 
   <section id="goals">
-    <h2>앞으로의 목표와 포부</h2>
+    <div class="sec-head">
+      <p class="eyebrow" style="--dot:var(--tag-e)">Chapter 05</p>
+      <h2>앞으로의 목표와 포부</h2>
+    </div>
     <div class="card">
       <p>학창 시절의 위축된 저를 스스로 바꿔낸 경험, 그리고 두 차례의 창업과 영상·홍보 업무를 오가며 쌓은 실행력과 도전정신을 바탕으로 이제는 한 조직에서 꾸준히 역량을 쌓아 성과로 증명하는 단계로 나아가고자 합니다. 특히 AI 도구를 업무에 접목해 생산성을 높이는 역량을 계속 발전시켜, 빠르게 변화하는 환경에서도 배우고 적응하는 인재로 성장하겠습니다. 도전을 두려워하지 않는 태도와 다양한 경험에서 얻은 유연함으로, 맡은 자리에서 성실하게 결과를 만들어내겠습니다.</p>
     </div>
